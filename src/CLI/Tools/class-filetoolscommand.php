@@ -58,11 +58,10 @@ class FileToolsCommand {
 
 		list( $csv_file, $tsv_file, $id_column ) = $args;
 
-		$csv_data = array_map( 'str_getcsv', file( $csv_file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file
+		$csv_data = array_map( static fn( $line ) => str_getcsv( $line, ',', '"', '' ), file( $csv_file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file
 		$tsv_data = array_map(
-			'str_getcsv',
-			file( $tsv_file ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file
-			array_fill( 0, count( file( $tsv_file ) ), "\t" ) // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file
+			static fn( $line ) => str_getcsv( $line, "\t", '"', '' ),
+			file( $tsv_file ) // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file
 		);
 
 		// Skip blank lines before headers in TSV file.
@@ -98,7 +97,7 @@ class FileToolsCommand {
 
 		$merged_file = fopen( 'merged_file.csv', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		foreach ( $merged_data as $row ) {
-			fputcsv( $merged_file, $row ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
+			fputcsv( $merged_file, $row, ',', '"', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
 		}
 		fclose( $merged_file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 
@@ -131,10 +130,10 @@ class FileToolsCommand {
 		list( $file_path, $column_index ) = $args;
 
 		$file    = fopen( $file_path, 'r' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-		$headers = fgetcsv( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fgetcsv
+		$headers = fgetcsv( $file, 0, ',', '"', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fgetcsv
 		$data    = array();
 
-		while ( ( $row = fgetcsv( $file ) ) !== false ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fgetcsv, Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
+		while ( ( $row = fgetcsv( $file, 0, ',', '"', '' ) ) !== false ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fgetcsv, Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
 			$data[] = $row;
 		}
 		fclose( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
@@ -142,9 +141,9 @@ class FileToolsCommand {
 		array_multisort( array_column( $data, $column_index ), SORT_ASC, $data );
 
 		$file = fopen( $file_path, 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-		fputcsv( $file, $headers ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
+		fputcsv( $file, $headers, ',', '"', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
 		foreach ( $data as $row ) {
-			fputcsv( $file, $row ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
+			fputcsv( $file, $row, ',', '"', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
 		}
 		fclose( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 
@@ -180,7 +179,7 @@ class FileToolsCommand {
 		$headers = array();
 
 		// Skip any extra lines before the headers.
-		while ( ( $row = fgetcsv( $file, 0, "\t" ) ) !== false ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fgetcsv, Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
+		while ( ( $row = fgetcsv( $file, 0, "\t", '"', '' ) ) !== false ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fgetcsv, Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
 			if ( ! empty( $row[0] ) ) {
 				$headers = $row;
 				break;
@@ -189,7 +188,7 @@ class FileToolsCommand {
 
 		// Read the TSV data into an array.
 		$data = array();
-		while ( ( $row = fgetcsv( $file, 0, "\t" ) ) !== false ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fgetcsv, Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
+		while ( ( $row = fgetcsv( $file, 0, "\t", '"', '' ) ) !== false ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fgetcsv, Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
 			if ( ! empty( $row[0] ) ) {
 				$data[] = $row;
 			}
@@ -200,10 +199,10 @@ class FileToolsCommand {
 
 		$file = fopen( $file_path, 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		if ( ! empty( $headers ) ) {
-			fputcsv( $file, $headers, "\t" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
+			fputcsv( $file, $headers, "\t", '"', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
 		}
 		foreach ( $data as $row ) {
-			fputcsv( $file, $row, "\t" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
+			fputcsv( $file, $row, "\t", '"', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
 		}
 		fclose( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 
