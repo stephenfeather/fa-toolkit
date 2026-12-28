@@ -41,14 +41,6 @@ class Product_Display_IdTest extends TestCase {
 			'price' => 'Price',
 		);
 
-		// Mock global wpdb.
-		global $wpdb;
-		$wpdb          = new \stdClass();
-		$wpdb->queries = array();
-
-		// Mock ray() function (debugging tool).
-		\Brain\Monkey\Functions\when( 'ray' )->justReturn( null );
-
 		$result = $instance->add_id_column( $input_columns );
 
 		// Verify ID column was added.
