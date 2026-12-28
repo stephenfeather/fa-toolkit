@@ -33,10 +33,7 @@ class Product_Display_Id {
 	 * @return array $columns The updated columns.
 	 */
 	public function add_id_column( $columns ) {
-		global $wpdb;
 		$columns['ID'] = 'ID';
-		ray( $columns );
-		ray( $wpdb->queries );
 		return $columns;
 	}
 
