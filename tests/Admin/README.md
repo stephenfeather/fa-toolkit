@@ -52,10 +52,8 @@ test that needs them.
 - `class-attachment-sha256-hash-meta-box.php` registers
   `wp_ajax_generate_sha256_hash` → `array( $this, 'generate_sha256_hash' )`, but the
   class defines no `generate_sha256_hash()` method. The AJAX endpoint cannot work.
-- `class-product-display-id.php` calls `ray()` at lines 38-39 — leftover debug output
-  in production code.
 
-Neither is fixed here; both predate #35 and neither is a test problem.
+It is not fixed here; it predates #35 and is not a test problem.
 
 ## Related
 
