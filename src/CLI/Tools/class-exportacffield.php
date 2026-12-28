@@ -109,7 +109,7 @@ class ExportACFField {
 		// Open the file for writing. Direct filesystem calls are deliberate in this CLI-only command.
 		$output = fopen( $filepath, 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		foreach ( $csv_data as $row ) {
-			fputcsv( $output, $row );
+			fputcsv( $output, $row, ',', '"', '' );
 		}
 		fclose( $output ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 	}

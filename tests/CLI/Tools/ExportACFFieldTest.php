@@ -142,7 +142,7 @@ class ExportACFFieldTest extends TestCase {
 
 		$files = glob( $this->dir . '/acf_field_export__global_unique_id_*.csv' );
 		$this->assertCount( 1, $files );
-		$rows = array_map( 'str_getcsv', file( $files[0], FILE_IGNORE_NEW_LINES ) );
+		$rows = array_map( static fn( $line ) => str_getcsv( $line, ',', '"', '' ), file( $files[0], FILE_IGNORE_NEW_LINES ) );
 		$this->assertSame(
 			array(
 				array( 'Product ID', 'ACF Field Value' ),
